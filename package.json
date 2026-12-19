@@ -9,7 +9,7 @@
     "build": "node scripts/build.js",
     "dev": "node scripts/build.js && node scripts/serve.js",
     "serve": "node scripts/serve.js",
-    "test": "node scripts/gen-data.js && node --test tests/"
+    "test": "node scripts/gen-data.js && node --test \"tests/**/*.test.js\""
   },
   "dependencies": {
     "@fontsource/be-vietnam-pro": "^5.3.1",

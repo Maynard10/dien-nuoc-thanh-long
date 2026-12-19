@@ -1,12 +1,27 @@
 # Điện Nước Thành Long
 
-[Website Điện Nước Thành Long](https://maynard10.github.io/dien-nuoc-thanh-long/)
+[Website Điện Nước Thành Long](https://maynard10.github.io/dien-nuoc-thanh-long/) · 498A Nguyễn Viết Xuân, Hội Phú, Gia Lai · 0905 065 477
 
-Trang tĩnh với bộ lọc sản phẩm, danh sách báo giá theo số lượng và gửi yêu cầu bằng SMS. Phông chữ Be Vietnam Pro có giấy phép tại FONT-LICENSE.txt.
-## Trước khi giới thiệu tới khách
-- Kiểm tra địa chỉ, giờ làm việc và số nhận SMS trên điện thoại thật.
-- Chỉnh mảng items trong index.html theo hàng thực có. Mỗi mục gồm tên, chỉ số nhóm trong cats, đơn vị, gợi ý quy cách và từ khóa. Đổi ảnh p0.webp đến p8.webp tương ứng. Ảnh hiện tại là minh họa AI.
-- Thay nội dung phần uu-dai khi có chương trình cụ thể. Ghi thời gian bắt đầu, kết thúc, mặt hàng, điều kiện và kênh áp dụng.
-- Web không thu đơn trên máy chủ. Khách gửi yêu cầu qua SMS hoặc gọi trực tiếp. Dữ liệu ghi chú và số lượng lưu trong trình duyệt.
+Website tĩnh gồm danh mục, chi tiết sản phẩm, tìm kiếm không dấu, giỏ hàng và báo giá (SMS, gọi, sao chép, in PDF), báo giá công trình, combo, công cụ tính, kiến thức và trang SEO địa phương.
+
+## Chạy và cập nhật
+```
+npm install
+npm test
+npm run dev      # http://localhost:4321/dien-nuoc-thanh-long/
+```
+Push lên `main` thì GitHub Actions tự build và đăng lên GitHub Pages.
+
+Chủ cửa hàng sửa giá, ẩn/hiện sản phẩm và khuyến mãi tại `/admin/`, bấm **Xuất JSON** rồi thay file trong `src/data/` trên GitHub.
+
+## Tài liệu
+- `PROGRESS.md`: tiến độ và việc còn thiếu
+- `PRODUCT_DATA.md`: cấu trúc dữ liệu, nguyên tắc giá
+- `IMAGE_SOURCES.md`: nguồn ảnh và ảnh cần bổ sung
+- `DESIGN_SYSTEM.md`: màu, chữ, thành phần
+- `TEST_REPORT.md`: kết quả kiểm thử
+
 ## Đo hiệu quả
-Gắn URL web đã xuất bản vào hồ sơ Google của cửa hàng. Dùng utm_source=google&utm_medium=organic&utm_campaign=hoiphupage và đường dẫn khác cho Facebook. Nếu triển khai thống kê, theo dõi mở danh sách, bấm SMS, bấm gọi và chỉ đường. Không gửi nội dung ghi chú. Ghi riêng số yêu cầu thực nhận và số đơn chốt để đo chuyển đổi.
+Gắn link web vào hồ sơ Google kèm UTM, ví dụ `?utm_source=google&utm_medium=maps&utm_campaign=gbp`. Mã QR tại quầy dùng `utm_source=qr&utm_medium=offline`. Analytics chỉ bật khi điền ID thật trong `src/data/site.js`, và không gửi số điện thoại hay ghi chú của khách.
+
+Font Be Vietnam Pro dùng giấy phép SIL OFL (`public/fonts/OFL.txt`). Ảnh sản phẩm hiện tại là ảnh minh họa.

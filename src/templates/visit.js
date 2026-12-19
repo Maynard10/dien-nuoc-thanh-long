@@ -22,7 +22,7 @@ export function reviewBox() {
   const r = store.googleRating;
   return `<div class="review-box">
     <div><div class="big-rating tnum">${r.value.toFixed(1)}</div></div>
-    <div><div class="stars" aria-label="${r.value} trên 5 sao">${star.repeat(5)}</div><p class="muted" style="font-size:14px">${r.count} đánh giá trên Google Maps (cập nhật ${r.checked})</p></div>
+    <div><div class="stars" role="img" aria-label="${r.value} trên 5 sao">${star.repeat(5)}</div><p class="muted" style="font-size:14px">${r.count} đánh giá trên Google Maps (cập nhật ${r.checked})</p></div>
     <div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-ghost btn-sm" href="${links.maps}" target="_blank" rel="noopener">Xem đánh giá trên Google ${icon('external', 16)}</a><a class="btn btn-soft btn-sm" href="${links.maps}" target="_blank" rel="noopener">Chia sẻ trải nghiệm của bạn</a></div>
   </div>`;
 }

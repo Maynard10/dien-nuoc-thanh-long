@@ -65,7 +65,7 @@ ${schemas}
 <header class="site-header" data-header>
   <div class="wrap hdr">
     <button class="icon-btn mobile-only" type="button" data-open-menu aria-label="Mở menu">${icon('menu', 22)}</button>
-    <a class="logo" href="${u('/')}" aria-label="Điện Nước Thành Long – Trang chủ">${logoSvg}<span class="logo-text"><small>ĐIỆN NƯỚC</small><b>THÀNH LONG</b><i></i></span></a>
+    <a class="logo" href="${u('/')}" title="Trang chủ">${logoSvg}<span class="logo-text"><small>ĐIỆN NƯỚC</small><b>THÀNH LONG</b><i></i></span></a>
     <form class="hdr-search" role="search" action="${u('/san-pham/')}" method="get" data-search-form>
       <div class="search-box">${icon('search', 20)}
         <input type="search" name="q" placeholder="Tìm dây điện, ống 21, cb, bóng 9w…" aria-label="Tìm sản phẩm" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list" data-search-input>

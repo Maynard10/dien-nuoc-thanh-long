@@ -25,7 +25,7 @@ $$('[data-combo-root]').forEach((root) => {
         <div class="combo-head"><div><h3>${esc(c.name)}</h3><p class="muted" style="font-size:14px;margin-top:2px">${esc(c.note)}</p></div><span class="chip chip-sm" style="pointer-events:none">${lines.length}/${rows.length} món</span></div>
         ${rows.map((r, k) => { const p = byId[r.id]; if (!p) return ''; return `<div class="combo-row ${r.on ? '' : 'off'}" data-k="${k}">
           <input type="checkbox" ${r.on ? 'checked' : ''} aria-label="Chọn ${esc(p.name)}" data-on>
-          <a class="thumb" href="${base}/san-pham/${p.slug}/" tabindex="-1">${p.image ? `<img src="${base}/images/products/${p.image}" alt="" width="56" height="56" loading="lazy">` : icon(catBySlug[p.cat]?.icon, 26)}</a>
+          <a class="thumb" href="${base}/san-pham/${p.slug}/" tabindex="-1" aria-label="${esc(p.name)}">${p.image ? `<img src="${base}/images/products/${p.image}" alt="" width="56" height="56" loading="lazy">` : icon(catBySlug[p.cat]?.icon, 26)}</a>
           <div style="min-width:0"><b>${esc(p.name)}</b>
             <div style="display:flex;gap:6px;flex-wrap:wrap">
             ${r.options.length > 1 ? `<select data-alt aria-label="Sản phẩm thay thế">${r.options.map((o) => `<option value="${o}" ${o === r.id ? 'selected' : ''}>${esc(byId[o]?.name)}</option>`).join('')}</select>` : ''}

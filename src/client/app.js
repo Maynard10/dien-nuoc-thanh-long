@@ -34,8 +34,9 @@ function refreshCounts(bump) {
 }
 
 /* ---------- Tìm kiếm gợi ý (combobox) ---------- */
-const index = buildIndex(products);
-export { index };
+// Chỉ mục tìm kiếm dựng khi cần (lần gõ đầu tiên) để không chặn luồng chính lúc tải trang.
+let _index = null;
+export const getIndex = () => (_index ||= buildIndex(products));
 const SUGGEST_EXAMPLES = ['dây điện', 'ống 21', 'cb', 'bóng 9w', 'vòi rửa chén', 'máy bơm tăng áp'];
 function hl(text, q) {
   const qs = norm(q).split(/\s+/).filter((x) => x.length > 1);
@@ -56,7 +57,7 @@ $$('[data-search-form]').forEach((form) => {
       html += `<h4>Gợi ý tìm</h4><div class="sg-chips">${SUGGEST_EXAMPLES.map((x) => `<a class="chip chip-sm" href="${base}/san-pham/?q=${encodeURIComponent(x)}">${esc(x)}</a>`).join('')}</div>`;
     } else {
       const cats = searchCategories(q).slice(0, 3);
-      const hits = search(index, q).slice(0, 6);
+      const hits = search(getIndex(), q).slice(0, 6);
       if (cats.length) html += `<h4>Danh mục</h4>${cats.map((c, i) => `<a class="sg-item" role="option" id="sg-c${i}" href="${base}/danh-muc/${c.slug}/">${icon(c.icon, 18)}<span>${hl(c.name, q)}</span></a>`).join('')}`;
       if (hits.length) html += `<h4>Sản phẩm</h4>${hits.map(({ p }, i) => `<a class="sg-item" role="option" id="sg-p${i}" href="${pUrl(p)}" data-sel="${p.id}">${img(p)}<span>${hl(p.name, q)}<small>${esc(catBySlug[p.cat]?.name)} · ${p.id}</small></span></a>`).join('')}
         <a class="sg-item" role="option" id="sg-all" href="${base}/san-pham/?q=${encodeURIComponent(q)}" style="font-weight:600;color:var(--blue)">${icon('search', 18)}Xem tất cả kết quả cho “${esc(q)}”</a>`;
@@ -104,7 +105,7 @@ export function renderCart(body = $('[data-cart-body]'), foot = $('[data-cart-fo
     const p = l.product, units = [p.unit, ...(p.altUnits || [])];
     const step = decimalUnit(l.unit) ? 'decimal' : 'numeric';
     return `<div class="cart-line" data-key="${esc(l.key)}">
-      <a class="thumb" href="${pUrl(p)}">${img(p)}</a>
+      <a class="thumb" href="${pUrl(p)}" tabindex="-1" aria-label="${esc(p.name)}">${img(p)}</a>
       <div><a href="${pUrl(p)}"><b>${esc(p.name)}</b></a><small class="muted tnum">${p.id}</small>
         ${p.variants?.length ? `<div style="margin-top:6px"><label class="sr-only" for="v-${esc(l.key)}">Phân loại</label><select id="v-${esc(l.key)}" data-l-variant>${p.variants.map((v) => `<option ${v === l.variant ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></div>` : ''}
         <div class="row">

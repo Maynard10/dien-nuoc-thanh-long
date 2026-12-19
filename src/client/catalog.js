@@ -4,7 +4,7 @@ import { categories, catBySlug } from '../data/categories.js';
 import { icon } from '../lib/icons.js';
 import { links } from '../data/site.js';
 import { $, $$, esc, smsHref } from './ui.js';
-import { index } from './app.js';
+import { getIndex } from './app.js';
 import { track } from './analytics.js';
 import * as S from './store.js';
 
@@ -26,7 +26,7 @@ if (root) {
 
   function base() {
     // Kết quả trước khi áp bộ lọc danh mục (để đếm số lượng theo danh mục).
-    return st.q ? search(index, st.q).map((h) => ({ p: h.p, score: h.score })) : products.map((p) => ({ p, score: 0 }));
+    return st.q ? search(getIndex(), st.q).map((h) => ({ p: h.p, score: h.score })) : products.map((p) => ({ p, score: 0 }));
   }
   function passOther(p) {
     if (st.v.size && !(p.variants || []).some((v) => st.v.has(v))) return false;

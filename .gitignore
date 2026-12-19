@@ -1,0 +1,8 @@
+node_modules/
+dist/
+src/data/products.gen.js
+.env*
+*.log
+src/data/promotions.gen.js
+src/lib/icons.gen.js
+.claude/

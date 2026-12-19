@@ -1,0 +1,17 @@
+[
+  {
+    "id": "mau-chuong-trinh",
+    "status": "draft",
+    "type": "Mua nhiều giá tốt",
+    "name": "Mẫu chương trình (bản nháp, không hiển thị)",
+    "description": "Bản nháp minh họa cấu trúc dữ liệu. Chủ cửa hàng điền nội dung thật rồi đổi status thành active.",
+    "banner": "",
+    "products": [],
+    "conditions": "",
+    "start": "2027-01-01T07:00:00+07:00",
+    "end": "2027-01-31T21:00:00+07:00",
+    "discountPercent": null,
+    "discountAmount": null,
+    "maxDiscount": null
+  }
+]
